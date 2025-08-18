@@ -1,15 +1,9 @@
 # Clean Architecture Order System
 
-## Subindo o ambiente
+## Subindo os serviços
 
 ```sh
-docker-compose up -d
-```
-
-## Criando o database
-
-```sh
-mysql -u root -p -h 127.0.0.1 -e "CREATE DATABASE IF NOT EXISTS orders;"
+sudo docker-compose up -d --build
 ```
 
 ## Rodando as migrations
@@ -25,7 +19,8 @@ Use o arquivo [api/api.http](api/api.http) para testar os endpoints REST.
 ## Serviços e Portas
 
 - **MySQL:** localhost:3306
-- **REST:** http://localhost:8000
+- **REST:** http://localhost:8000/
 - **gRPC:** localhost:50051
-- **GraphQL Playground:** http://localhost:8080
+- **GraphQL Playground:** http://localhost:8080/
+- **RabbitMQ:** http://localhost:15672/
 

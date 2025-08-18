@@ -3,7 +3,7 @@ GET http://localhost:8000/order
 Content-Type: application/json
 
 {
-  "id": "3",
+  "id": "1",
   "price": 100,
   "tax": 10
 }

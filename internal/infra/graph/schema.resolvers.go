@@ -32,7 +32,7 @@ func (r *mutationResolver) CreateOrder(ctx context.Context, input *model.OrderIn
 
 // Orders is the resolver for the orders field.
 func (r *queryResolver) Orders(ctx context.Context) ([]*model.Order, error) {
-	orders, err := r.ListOrdersUseCase.OrderRepository.List()
+	orders, err := r.ListOrdersUseCase.Execute()
 	if err != nil {
 		return nil, err
 	}

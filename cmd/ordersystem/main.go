@@ -3,8 +3,10 @@ package main
 import (
 	"database/sql"
 	"fmt"
+	"log"
 	"net"
 	"net/http"
+	"time"
 
 	graphql_handler "github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/playground"
@@ -35,7 +37,7 @@ func main() {
 	}
 	defer db.Close()
 
-	rabbitMQChannel := getRabbitMQChannel()
+	rabbitMQChannel := getRabbitMQChannel(configs.RabbitMQHost, configs.RabbitMQPort, configs.RabbitMQUser, configs.RabbitMQPassword)
 
 	eventDispatcher := events.NewEventDispatcher()
 	eventDispatcher.Register("OrderCreated", &handler.OrderCreatedHandler{
@@ -75,14 +77,23 @@ func main() {
 	http.ListenAndServe(":"+configs.GraphQLServerPort, nil)
 }
 
-func getRabbitMQChannel() *amqp.Channel {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
+func getRabbitMQChannel(host, port, user, passwd string) *amqp.Channel {
+	var conn *amqp.Connection
+	var err error
+	for i := 0; i < 10; i++ {
+		conn, err = amqp.Dial(fmt.Sprintf("amqp://%s:%s@%s:%s/", user, passwd, host, port))
+		if err == nil {
+			break
+		}
+		log.Printf("RabbitMQ não disponível, tentando novamente em 10s... (%d/10)", i+1)
+		time.Sleep(10 * time.Second)
+	}
 	if err != nil {
-		panic(err)
+		log.Fatalf("Não foi possível conectar ao RabbitMQ: %v", err)
 	}
 	ch, err := conn.Channel()
 	if err != nil {
-		panic(err)
+		log.Fatalf("Não foi possível abrir o canal do RabbitMQ: %v", err)
 	}
 	return ch
 }
