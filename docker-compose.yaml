@@ -25,6 +25,15 @@ services:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
   
+  migrate:
+    image: migrate/migrate
+    depends_on:
+      - mysql
+    entrypoint: ["/wait-for-mysql.sh", "migrate", "-path", "/migrations", "-database", "mysql://root:root@tcp(mysql:3306)/orders", "up"]
+    volumes:
+      - ./sql/migrations:/migrations
+      - ./wait-for-mysql.sh:/wait-for-mysql.sh
+
   app:
     build:
       context: .
@@ -32,7 +41,7 @@ services:
     container_name: clean-architecture-app
     restart: always
     depends_on:
-      - mysql
+      - migrate
       - rabbitmq
     ports:
       - 8000:8000     # REST

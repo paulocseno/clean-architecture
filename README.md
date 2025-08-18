@@ -6,17 +6,6 @@
 sudo docker-compose up -d --build
 ```
 
-## Instale o cli de golang-migrate
-
-Siga a documentação do link: 
-[golang-migrate](https://github.com/golang-migrate/migrate/tree/master/cmd/migrate)
-
-## Rodando as migrations
-
-```sh
-migrate -path sql/migrations -database "mysql://root:root@tcp(localhost:3306)/orders" up
-```
-
 ## Testando REST
 
 Use o arquivo [api/api.http](api/api.http) para testar os endpoints REST.
