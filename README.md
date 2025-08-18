@@ -8,8 +8,8 @@ sudo docker-compose up -d --build
 
 ## Instale o cli de golang-migrate
 
-Siga a documentação do link abaixo:
-[text](https://github.com/golang-migrate/migrate/tree/master/cmd/migrate)
+Siga a documentação do link: 
+[golang-migrate](https://github.com/golang-migrate/migrate/tree/master/cmd/migrate)
 
 ## Rodando as migrations
 
